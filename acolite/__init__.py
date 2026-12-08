@@ -91,6 +91,11 @@ else:  ## if Python code
     code_path = os.path.dirname(os.path.abspath(__file__))
 path = os.path.dirname(code_path)
 
+## Wheels include config and data inside the package.
+resources_path = os.path.join(code_path, '_resources')
+if os.path.isfile(os.path.join(resources_path, 'config', 'config.txt')):
+    path = resources_path
+
 ## find config file
 search_config = True
 while search_config:
@@ -141,12 +146,12 @@ for t in config:
         config[t] = path + '/' + config[t].replace('$ACDIR', '')
         config[t] = config[t].replace('/', os.sep)
         ## make acolite dirs if they do not exist
-        if not (os.path.exists(config[t])):
+        if t != 'credentials_file' and not (os.path.exists(config[t])):
             os.makedirs(config[t])
 ## end replace $ACDIR
 
 ## add credentials
-credentials = shared.import_config(config['credentials_file'])
+credentials = shared.import_config(config['credentials_file']) if os.path.isfile(config['credentials_file']) else {}
 for cr in credentials:
     if cr not in config: config[cr] = credentials[cr]
 del credentials

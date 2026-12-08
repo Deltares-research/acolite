@@ -58,6 +58,13 @@ TACT performance for Antarctic mountain sites and near shore waters was evaluate
 This repository contains all the source code to run ACOLITE in a Python environment. ACOLITE is also distributed as a binary package on the [releases page](https://github.com/acolite/acolite/releases) and is supported on the [ACOLITE forum](http://odnature.naturalsciences.be/remsem/acolite-forum/).
 
 ## Installation
+For this fork, the Sentinel-2 and Landsat dependencies can be installed with `uv sync`.
+Run the command-line interface with `uv run acolite --cli --settings settings.txt`.
+The optional `extra-sensors` extra installs additional dependencies for other sensors.
+The installed package contains ACOLITE's configuration and data files; its installation
+directory must be writable for downloaded LUTs and other ancillary data.
+Credentials are not packaged: use environment variables or `.netrc` as described below.
+
 ACOLITE can be installed with a clone of this repository, and can be executed in an environment with the correct dependencies installed. To install and run ACOLITE:
 * cd into a suitable directory and clone the git repository: `git clone --depth 1 https://github.com/acolite/acolite`
 * cd into the new acolite directory `cd acolite`

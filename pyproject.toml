@@ -1,0 +1,57 @@
+[project]
+name = "acolite"
+version = "2026.12.0"
+description = "Atmospheric correction for aquatic applications of satellite imagery"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "aiohttp",
+    "fsspec",
+    "gdal==3.12.2",
+    "h5py",
+    "matplotlib",
+    "netCDF4",
+    "numpy",
+    "pyproj",
+    "requests",
+    "scikit-image",
+    "scipy",
+    "zarr",
+]
+
+[project.optional-dependencies]
+extra-sensors = ["cartopy", "pyhdf", "pyresample"]
+
+[project.scripts]
+acolite = "launch_acolite:launch_acolite"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+exclude = ["/config/credentials.txt"]
+dev-mode-dirs = ["."]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["acolite", "config", "data", "launch_acolite.py"]
+
+[tool.hatch.build.targets.wheel.sources]
+"config" = "acolite/_resources/config"
+"data" = "acolite/_resources/data"
+
+[tool.uv.sources]
+gdal = [
+    { index = "gdal-wheels", marker = "sys_platform == 'linux'" },
+    { index = "geospatial-wheels", marker = "sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "geospatial-wheels"
+url = "https://nathanjmcdougall.github.io/geospatial-wheels-index/"
+explicit = true
+
+[[tool.uv.index]]
+name = "gdal-wheels"
+url = "https://gitlab.com/api/v4/projects/61637378/packages/pypi/simple"
+explicit = true
