@@ -9,7 +9,7 @@ resolution-markers = [
 
 [[package]]
 name = "acolite"
-version = "2026.12.0"
+version = "2026.12.1"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
@@ -39,20 +39,20 @@ extra-sensors = [
 requires-dist = [
     { name = "aiohttp" },
     { name = "cartopy", marker = "extra == 'extra-sensors'" },
-    { name = "fsspec" },
+    { name = "fsspec", specifier = ">=2024.10.0" },
     { name = "gdal", marker = "sys_platform != 'linux' and sys_platform != 'win32'", specifier = "==3.12.2" },
     { name = "gdal", marker = "sys_platform == 'linux'", specifier = "==3.12.2", index = "https://gitlab.com/api/v4/projects/61637378/packages/pypi/simple" },
     { name = "gdal", marker = "sys_platform == 'win32'", specifier = "==3.12.2", index = "https://nathanjmcdougall.github.io/geospatial-wheels-index/" },
     { name = "h5py" },
-    { name = "matplotlib" },
-    { name = "netcdf4" },
+    { name = "matplotlib", specifier = ">=3.9.0" },
+    { name = "netcdf4", specifier = ">=1.7.2" },
     { name = "numpy" },
     { name = "pyhdf", marker = "extra == 'extra-sensors'" },
     { name = "pyproj" },
     { name = "pyresample", marker = "extra == 'extra-sensors'" },
-    { name = "requests" },
+    { name = "requests", specifier = ">=2.32.0" },
     { name = "scikit-image" },
-    { name = "scipy" },
+    { name = "scipy", specifier = ">=1.14.0" },
     { name = "zarr" },
 ]
 provides-extras = ["extra-sensors"]
